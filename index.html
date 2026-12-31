@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ויאטנם 2027 — המסע שלנו</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Heebo & Rubik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jungle: {
+                            DEFAULT: '#0f3d2e',
+                            dark: '#09241b',
+                            light: '#164e3b',
+                        },
+                        gold: {
+                            DEFAULT: '#d4a359',
+                            light: '#e8c488',
+                            dark: '#c8923a',
+                        },
+                        cream: {
+                            DEFAULT: '#faf7f2',
+                            dark: '#efe9de',
+                        },
+                        lantern: {
+                            DEFAULT: '#e07a5f',
+                            light: '#f09d86',
+                            dark: '#c25b40',
+                        }
+                    },
+                    fontFamily: {
+                        heebo: ['Heebo', 'sans-serif'],
+                        rubik: ['Rubik', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Heebo', 'Rubik', sans-serif;
+            background-color: #faf7f2;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Rubik', 'Heebo', sans-serif;
+        }
+
+        /* Animations */
+        @keyframes floatLantern {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shakePin {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-float {
+            animation: floatLantern 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatLantern 7.5s ease-in-out 1.5s infinite;
+        }
+        .animate-shake {
+            animation: shakePin 0.35s ease-in-out;
+        }
+        .tab-panel {
+            animation: fadeInUp 0.35s ease-out forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #efe9de;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0f3d2e;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4a359;
+        }
+
+        /* Pattern */
+        .hero-pattern {
+            background-image: radial-gradient(rgba(212, 163, 89, 0.16) 1px, transparent 1px);
+            background-size: 26px 26px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-jungle">
+
+    <!-- PIN LOCK SCREEN (1208) -->
+    <div id="lock-screen" class="fixed inset-0 z-[60] bg-gradient-to-br from-jungle-dark via-jungle to-jungle-light text-cream flex items-center justify-center p-4 overflow-y-auto">
+        <div class="absolute inset-0 hero-pattern opacity-60 pointer-events-none"></div>
+        <div class="relative z-10 w-full max-w-md bg-jungle-dark/75 backdrop-blur-xl border border-gold/35 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-gold/30 text-gold-light text-xs font-semibold mb-4">
+                <i class="fa-solid fa-lock"></i>
+                <span>ויאטנם 2027 • גישה למשפחה/זוג</span>
+            </div>
+            <h1 class="text-3xl font-black text-white mb-1">ברוכים הבאים</h1>
+            <p class="text-sm text-cream/80 mb-6">הזינו את קוד הגישה (ברירת מחדל: <span class="font-mono text-gold-light">1208</span>)</p>
+
+            <!-- 4 PIN Boxes -->
+            <div id="pin-boxes" dir="ltr" class="flex items-center justify-center gap-3 mb-3">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box w-13 h-14 sm:w-14 sm:h-16 text-center text-2xl font-black rounded-2xl bg-white/10 border-2 border-gold/40 text-white focus:border-gold focus:bg-white/15 focus:outline-none transition">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box w-13 h-14 sm:w-14 sm:h-16 text-center text-2xl font-black rounded-2xl bg-white/10 border-2 border-gold/40 text-white focus:border-gold focus:bg-white/15 focus:outline-none transition">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box w-13 h-14 sm:w-14 sm:h-16 text-center text-2xl font-black rounded-2xl bg-white/10 border-2 border-gold/40 text-white focus:border-gold focus:bg-white/15 focus:outline-none transition">
+                <input type="password" inputmode="numeric" maxlength="1" class="pin-box w-13 h-14 sm:w-14 sm:h-16 text-center text-2xl font-black rounded-2xl bg-white/10 border-2 border-gold/40 text-white focus:border-gold focus:bg-white/15 focus:outline-none transition">
+            </div>
+
+            <p id="pin-error" class="text-xs text-lantern-light font-semibold min-h-[18px] mb-4"></p>
+
+            <!-- Numeric Keypad -->
+            <div dir="ltr" class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto mb-5">
+                <button type="button" onclick="keypadPress('1')" class="h-12 rounded-2xl bg-white/10 hover:bg-gold/25 border border-white/10 text-lg font-bold text-white transition active:scale-95">1</button>
+                <button type="button" onclick="keypadPress('2')" class="h-12 rounded-2xl bg-white/10 hover:bg-gold/25 border border-white/10 text-lg font-bold text-white transition active:scale-95">2</button>
+                <button type="button" onclick="keypadPress('3')" class="h-12 rounded-2xl bg-white/10 hover:bg-gold/25 border border-white/10 text-lg font-bold text-white transition active:scale-95">3</button>
+                <button type="button" onclick="keypadPress('4')" class="h-12 rounded-2xl bg-white/10 hover:bg-gold/25 border border-white/10 text-lg font-bold text-white transition active:scale-95">4</button>
+                <button type="button" onclick="keypadPress('5')" class="h-12 rounded-2xl bg-white/10 hover:bg-gold/25 border border-white/10 text-lg font-bold text-white transition active:scale-95">5</button>
+                <button type="button" onclick="keypadPress('6')" class="h-12 rounded-2xl bg-white/10 hover:bg-gold/25 border border-white/10 text-lg font-bold text-white transition active:scale-95">6</button>
+                <button type="button" onclick="keypadPress('7')" class="h-12 rounded-2xl bg-white/10 hover:bg-gold/25 border border-white/10 text-lg font-bold text-white transition active:scale-95">7</button>
+                <button type="button" onclick="keypadPress('8')" class="h-12 rounded-2xl bg-white/10 hover:bg-gold/25 border border-white/10 text-lg font-bold text-white transition active:scale-95">8</button>
+                <button type="button" onclick="keypadPress('9')" class="h-12 rounded-2xl bg-white/10 hover:bg-gold/25 border border-white/10 text-lg font-bold text-white transition active:scale-95">9</button>
+                <button type="button" onclick="keypadClear()" class="h-12 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-bold text-cream/80 transition active:scale-95">נקה</button>
+                <button type="button" onclick="keypadPress('0')" class="h-12 rounded-2xl bg-white/10 hover:bg-gold/25 border border-white/10 text-lg font-bold text-white transition active:scale-95">0</button>
+                <button type="button" onclick="keypadBackspace()" class="h-12 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 text-base text-gold-light transition active:scale-95"><i class="fa-solid fa-delete-left"></i></button>
+            </div>
+
+            <label class="flex items-center justify-center gap-2 text-xs text-cream/85 cursor-pointer mb-4 select-none">
+                <input type="checkbox" id="pin-remember" checked class="rounded accent-gold w-4 h-4">
+                <span>זכור כניסה במכשיר זה</span>
+            </label>
+
+            <button type="button" onclick="submitPin()" class="w-full py-3 rounded-2xl bg-lantern hover:bg-lantern-dark text-white font-extrabold text-sm shadow-lg shadow-lantern/30 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-unlock"></i><span>כניסה לאתר</span>
+            </button>
+
+            <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-center gap-4 text-xs text-cream/70">
+                <button type="button" onclick="toggleChangePinPanel()" class="hover:text-gold-light underline">שנה קוד PIN</button>
+                <span>•</span>
+                <button type="button" onclick="resetPinToDefault()" class="hover:text-gold-light underline">איפוס ל-1208</button>
+            </div>
+
+            <div id="change-pin-panel" class="hidden mt-4 bg-white/5 border border-gold/25 rounded-2xl p-3.5 text-right space-y-2.5">
+                <div class="text-xs font-bold text-gold-light">הגדרת קוד PIN חדש (4 ספרות)</div>
+                <div class="flex gap-2">
+                    <input type="password" id="new-pin-input" inputmode="numeric" maxlength="4" placeholder="קוד חדש" class="flex-1 px-3 py-2 rounded-xl bg-jungle-dark/80 border border-gold/30 text-white text-sm text-center font-mono focus:outline-none">
+                    <button type="button" onclick="saveNewPin()" class="px-4 py-2 rounded-xl bg-gold text-jungle-dark font-bold text-xs hover:bg-gold-light transition">שמור</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-jungle-dark/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-gold/30 text-center">
+            <div class="w-14 h-14 rounded-full bg-lantern/10 text-lantern flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="confirm-title" class="text-xl font-bold text-jungle mb-2">האם אתה בטוח?</h3>
+            <p id="confirm-message" class="text-gray-600 mb-6 text-sm">פעולה זו תסיר את הפריט מהרשימה.</p>
+            <div class="flex gap-3 justify-center">
+                <button id="confirm-cancel" class="px-5 py-2.5 rounded-xl bg-cream-dark text-jungle font-semibold hover:bg-gray-200 transition">ביטול</button>
+                <button id="confirm-ok" class="px-5 py-2.5 rounded-xl bg-lantern text-white font-semibold hover:bg-lantern-dark transition shadow-md shadow-lantern/30">כן, מחק</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header class="relative bg-gradient-to-br from-jungle-dark via-jungle to-jungle-light text-cream overflow-hidden pt-10 pb-20 md:pt-14 md:pb-24">
+        <div class="absolute inset-0 hero-pattern opacity-75 pointer-events-none"></div>
+
+        <!-- SVG Vietnamese Lanterns -->
+        <svg class="absolute top-6 left-4 md:left-14 w-16 md:w-24 opacity-80 animate-float pointer-events-none" viewBox="0 0 100 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="0" x2="50" y2="28" stroke="#d4a359" stroke-width="2"/>
+            <rect x="38" y="28" width="24" height="6" rx="2" fill="#d4a359"/>
+            <ellipse cx="50" cy="70" rx="34" ry="38" fill="url(#lGrad1)"/>
+            <ellipse cx="50" cy="70" rx="18" ry="38" stroke="#faf7f2" stroke-opacity="0.3" stroke-width="1.5"/>
+            <line x1="50" y1="32" x2="50" y2="108" stroke="#faf7f2" stroke-opacity="0.3" stroke-width="1.5"/>
+            <rect x="38" y="106" width="24" height="6" rx="2" fill="#d4a359"/>
+            <path d="M50 112 L50 148 M45 112 L42 138 M55 112 L58 138" stroke="#d4a359" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+                <radialGradient id="lGrad1" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#f4a261"/>
+                    <stop offset="70%" stop-color="#e07a5f"/>
+                    <stop offset="100%" stop-color="#b54d34"/>
+                </radialGradient>
+            </defs>
+        </svg>
+
+        <svg class="absolute top-12 right-4 md:right-20 w-12 md:w-16 opacity-65 animate-float-delayed pointer-events-none" viewBox="0 0 100 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="0" x2="50" y2="28" stroke="#d4a359" stroke-width="2"/>
+            <rect x="38" y="28" width="24" height="6" rx="2" fill="#d4a359"/>
+            <ellipse cx="50" cy="70" rx="30" ry="34" fill="url(#lGrad2)"/>
+            <rect x="38" y="102" width="24" height="6" rx="2" fill="#d4a359"/>
+            <line x1="50" y1="108" x2="50" y2="140" stroke="#d4a359" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+                <radialGradient id="lGrad2" cx="50%" cy="40%" r="60%">
+                    <stop offset="0%" stop-color="#ffe5b4"/>
+                    <stop offset="75%" stop-color="#d4a359"/>
+                    <stop offset="100%" stop-color="#9c6e42"/>
+                </radialGradient>
+            </defs>
+        </svg>
+
+        <!-- SVG Mountains -->
+        <svg class="absolute bottom-0 left-0 right-0 w-full h-16 md:h-24 text-cream pointer-events-none" preserveAspectRatio="none" viewBox="0 0 1440 120" fill="currentColor">
+            <path d="M0,64L80,74.7C160,85,320,107,480,96C640,85,800,43,960,37.3C1120,32,1280,64,1360,80L1440,96L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z" fill-opacity="0.14"></path>
+            <path d="M0,96L60,85.3C120,75,240,53,360,58.7C480,64,600,96,720,101.3C840,107,960,85,1080,69.3C1200,53,1320,43,1380,37.3L1440,32L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z"></path>
+        </svg>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-gold/40 text-gold-light text-xs md:text-sm font-medium mb-5">
+                <i class="fa-solid fa-compass"></i>
+                <span>לוח הבקרה המלא לטיול שלנו</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mb-4 leading-tight">
+                ויאטנם <span class="text-gold">2027</span> — המסע שלנו
+            </h1>
+            <p class="text-base sm:text-lg md:text-xl text-cream/90 font-light max-w-2xl mx-auto mb-8">
+                12 באוגוסט עד 27 באוגוסט &nbsp;|&nbsp; האנוי • הואה • הוי אן • דא נאנג
+            </p>
+
+            <!-- Live Countdown -->
+            <div class="max-w-2xl mx-auto mb-9">
+                <p class="text-xs uppercase tracking-widest text-gold-light/90 mb-3 font-semibold">
+                    <i class="fa-regular fa-clock ml-1"></i> ספירה לאחור להמראה (12.8.2027)
+                </p>
+                <div class="grid grid-cols-4 gap-2 sm:gap-4 bg-jungle-dark/55 backdrop-blur-md border border-gold/30 rounded-3xl p-4 sm:p-5 shadow-2xl">
+                    <div class="flex flex-col items-center">
+                        <span id="cd-days" class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white font-heading tabular-nums">000</span>
+                        <span class="text-[11px] sm:text-xs text-gold-light mt-1">ימים</span>
+                    </div>
+                    <div class="flex flex-col items-center border-r border-white/10">
+                        <span id="cd-hours" class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white font-heading tabular-nums">00</span>
+                        <span class="text-[11px] sm:text-xs text-gold-light mt-1">שעות</span>
+                    </div>
+                    <div class="flex flex-col items-center border-r border-white/10">
+                        <span id="cd-minutes" class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-white font-heading tabular-nums">00</span>
+                        <span class="text-[11px] sm:text-xs text-gold-light mt-1">דקות</span>
+                    </div>
+                    <div class="flex flex-col items-center border-r border-white/10">
+                        <span id="cd-seconds" class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-lantern-light font-heading tabular-nums">00</span>
+                        <span class="text-[11px] sm:text-xs text-gold-light mt-1">שניות</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-3xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4">
+                    <div class="text-gold text-lg sm:text-2xl mb-1"><i class="fa-regular fa-calendar-days"></i></div>
+                    <div class="text-xl sm:text-2xl font-bold text-white">16 ימים</div>
+                    <div class="text-[11px] sm:text-xs text-cream/80">של חופשה וחוויות</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4">
+                    <div class="text-gold text-lg sm:text-2xl mb-1"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="text-xl sm:text-2xl font-bold text-white">4 יעדים</div>
+                    <div class="text-[11px] sm:text-xs text-cream/80">מצפון למרכז ויאטנם</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4">
+                    <div class="text-gold text-lg sm:text-2xl mb-1"><i class="fa-solid fa-bed"></i></div>
+                    <div class="text-xl sm:text-2xl font-bold text-white">5 מקטעי לינה</div>
+                    <div class="text-[11px] sm:text-xs text-cream/80">כולל לילה אחרון בהאנוי</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- STICKY NAVIGATION TABS -->
+    <nav class="sticky top-0 z-40 bg-cream/95 backdrop-blur-lg border-b border-gold/25 shadow-sm">
+        <div class="max-w-7xl mx-auto px-2 sm:px-6">
+            <div class="flex items-center justify-start lg:justify-center gap-1.5 overflow-x-auto no-scrollbar py-3">
+                <button onclick="switchTab('timeline')" data-tab="timeline" class="nav-btn active flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-jungle text-white shadow-md">
+                    <i class="fa-solid fa-route"></i><span>לו״ז ומסלולים</span>
+                </button>
+                <button onclick="switchTab('hotels')" data-tab="hotels" class="nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-jungle hover:bg-gold/15">
+                    <i class="fa-solid fa-hotel"></i><span>מלונות</span>
+                </button>
+                <button onclick="switchTab('transport')" data-tab="transport" class="nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-jungle hover:bg-gold/15">
+                    <i class="fa-solid fa-plane-departure"></i><span>טיסות ותחבורה</span>
+                </button>
+                <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-jungle hover:bg-gold/15">
+                    <i class="fa-solid fa-wallet"></i><span>תקציב והוצאות</span>
+                </button>
+                <button onclick="switchTab('food')" data-tab="food" class="nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-jungle hover:bg-gold/15">
+                    <i class="fa-solid fa-bowl-food"></i><span>אוכל ומסעדות</span>
+                </button>
+                <button onclick="switchTab('checklist')" data-tab="checklist" class="nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-jungle hover:bg-gold/15">
+                    <i class="fa-solid fa-suitcase-rolling"></i><span>רשימת ציוד</span>
+                </button>
+                <button onclick="switchTab('notes')" data-tab="notes" class="nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-jungle hover:bg-gold/15">
+                    <i class="fa-solid fa-book-open"></i><span>מחברת טיול</span>
+                </button>
+                <button onclick="switchTab('wallet')" data-tab="wallet" class="nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-jungle hover:bg-gold/15">
+                    <i class="fa-solid fa-passport"></i><span>ארנק מסמכים</span>
+                </button>
+                <button onclick="switchTab('weather')" data-tab="weather" class="nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-jungle hover:bg-gold/15">
+                    <i class="fa-solid fa-cloud-sun-rain"></i><span>מזג אוויר והמרה</span>
+                </button>
+                <button onclick="lockSite()" title="נעל אתר" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-lantern/15 text-lantern hover:bg-lantern hover:text-white border border-lantern/30 mr-1">
+                    <i class="fa-solid fa-lock"></i><span>נעל אתר</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-12 min-h-[65vh]">
+
+        <!-- ============================================== -->
+        <!-- 1. TIMELINE & ITINERARY                        -->
+        <!-- ============================================== -->
+        <section id="tab-timeline" class="tab-panel">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-lantern font-bold text-sm tracking-wide">מסע כרונולוגי</span>
+                    <h2 class="text-3xl font-extrabold text-jungle mt-1">לו״ז ומסלולים יומיים</h2>
+                    <p class="text-gray-600 mt-1 text-sm sm:text-base">סמנו כל אטרקציה כ״בוצע״ במהלך הטיול והוסיפו הערה אישית לכל עיר (נשמר אוטומטית).</p>
+                </div>
+                <div class="bg-white border border-gold/30 rounded-2xl px-4 py-3 shadow-sm flex items-center gap-3 self-start md:self-auto">
+                    <div class="w-10 h-10 rounded-xl bg-jungle/10 text-jungle flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-gray-500">פעילויות שהושלמו</div>
+                        <div id="timeline-progress-text" class="text-sm font-bold text-jungle">0 מתוך 0</div>
+                    </div>
+                </div>
+            </div>
+            <div id="timeline-container" class="relative space-y-6 before:absolute before:inset-y-0 before:right-4 md:before:right-8 before:w-0.5 before:bg-gradient-to-b before:from-gold before:via-jungle/30 before:to-lantern"></div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 2. HOTELS DATABASE                             -->
+        <!-- ============================================== -->
+        <section id="tab-hotels" class="tab-panel hidden">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <span class="text-lantern font-bold text-sm tracking-wide">איפה ישנים?</span>
+                    <h2 class="text-3xl font-extrabold text-jungle mt-1">מאגר מלונות וריזורטים</h2>
+                    <p class="text-gray-600 mt-1 text-sm sm:text-base">השוו מחירים בשקלים ובדולרים, בחרו מלון מועדף לכל עיר וצפו בסך העלות המשוערת.</p>
+                </div>
+                <button onclick="toggleAddHotelForm()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-lantern text-white font-bold text-sm hover:bg-lantern-dark transition shadow-lg shadow-lantern/25 self-start md:self-auto">
+                    <i class="fa-solid fa-plus"></i><span>הוסף מלון למאגר</span>
+                </button>
+            </div>
+
+            <div class="bg-gradient-to-l from-jungle to-jungle-light text-cream rounded-3xl p-5 mb-6 shadow-xl border border-gold/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-bold text-lg text-gold-light flex items-center gap-2">
+                            <i class="fa-solid fa-star"></i><span>הבחירות שלנו ללינה בטיול</span>
+                        </h3>
+                        <p id="selected-hotels-list" class="text-sm text-cream/85 mt-1">עדיין לא נבחרו מלונות.</p>
+                    </div>
+                    <div class="bg-jungle-dark/60 rounded-2xl px-5 py-3 border border-white/10 text-center shrink-0">
+                        <div class="text-xs text-gold-light">עלות משוערת ל-16 לילות</div>
+                        <div id="total-hotel-cost" class="text-2xl font-extrabold text-white mt-0.5">₪0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Hotel Form -->
+            <div id="add-hotel-form-wrapper" class="hidden mb-8 bg-white rounded-3xl p-6 shadow-lg border border-gold/40">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-jungle flex items-center gap-2"><i class="fa-solid fa-pen-to-square text-lantern"></i> הוספת מלון חדש</h3>
+                    <button onclick="toggleAddHotelForm()" class="text-gray-400 hover:text-jungle text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <form id="add-hotel-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-jungle mb-1">שם המלון *</label>
+                        <input type="text" id="nh-name" required placeholder="למשל: InterContinental Danang" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-jungle mb-1">עיר *</label>
+                        <select id="nh-city" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                            <option value="האנוי">האנוי (Hanoi)</option>
+                            <option value="הואה">הואה (Hue)</option>
+                            <option value="הוי אן">הוי אן (Hoi An)</option>
+                            <option value="דא נאנג">דא נאנג (Da Nang)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-jungle mb-1">אזור בעיר *</label>
+                        <input type="text" id="nh-area" required placeholder="למשל: הרובע העתיק / חוף מי קה" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-jungle mb-1">רמת תקציב</label>
+                        <select id="nh-tier" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                            <option value="תקציב נוח">תקציב נוח</option>
+                            <option value="בוטיק 4★">בוטיק 4★</option>
+                            <option value="יוקרה 5★">יוקרה 5★</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-jungle mb-1">מחיר ללילה (₪) *</label>
+                        <input type="number" id="nh-price-ils" required min="50" placeholder="450" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-jungle mb-1">ציון (1-10)</label>
+                        <input type="number" id="nh-rating" step="0.1" min="1" max="10" value="9.0" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label class="block text-xs font-bold text-jungle mb-1">מתקנים כלולים (מופרד בפסיקים)</label>
+                        <input type="text" id="nh-amenities" placeholder="בריכה, ארוחת בוקר, ספא, אופניים חינם, שאטל לשדה" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3 flex justify-end gap-3 mt-2">
+                        <button type="button" onclick="toggleAddHotelForm()" class="px-5 py-2.5 rounded-xl bg-cream-dark text-jungle font-semibold text-sm hover:bg-gray-200 transition">ביטול</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-jungle text-white font-bold text-sm hover:bg-jungle-light transition shadow-md">שמור מלון</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+                <button onclick="filterHotels('הכל')" data-city="הכל" class="hotel-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-jungle text-white shadow-sm transition">הכל</button>
+                <button onclick="filterHotels('האנוי')" data-city="האנוי" class="hotel-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-jungle border border-gold/30 hover:bg-gold/10 transition">האנוי</button>
+                <button onclick="filterHotels('הואה')" data-city="הואה" class="hotel-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-jungle border border-gold/30 hover:bg-gold/10 transition">הואה</button>
+                <button onclick="filterHotels('הוי אן')" data-city="הוי אן" class="hotel-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-jungle border border-gold/30 hover:bg-gold/10 transition">הוי אן</button>
+                <button onclick="filterHotels('דא נאנג')" data-city="דא נאנג" class="hotel-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-jungle border border-gold/30 hover:bg-gold/10 transition">דא נאנג</button>
+            </div>
+
+            <div id="hotels-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 3. [NEW 5] FLIGHTS & TRANSPORT                 -->
+        <!-- ============================================== -->
+        <section id="tab-transport" class="tab-panel hidden">
+            <div class="mb-8">
+                <span class="text-lantern font-bold text-sm tracking-wide">לוגיסטיקה ותנועה</span>
+                <h2 class="text-3xl font-extrabold text-jungle mt-1">טיסות פנים ותחבורה בין יעדים</h2>
+                <p class="text-gray-600 mt-1 text-sm sm:text-base">עדכנו את שעות הטיסה, חברות התעופה, סוג הרכב או מספרי ההזמנה לכל מקטע. כל שינוי נשמר אוטומטית.</p>
+            </div>
+            <div id="transport-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 4. [NEW 3] BUDGET & EXPENSES TRACKER           -->
+        <!-- ============================================== -->
+        <section id="tab-budget" class="tab-panel hidden">
+            <div class="mb-8">
+                <span class="text-lantern font-bold text-sm tracking-wide">שליטה מלאה בכסף</span>
+                <h2 class="text-3xl font-extrabold text-jungle mt-1">מעקב תקציב והוצאות</h2>
+                <p class="text-gray-600 mt-1 text-sm sm:text-base">הגדירו תקציב יעד לטיול, הוסיפו הוצאות בשקלים או דונג וראו כמה נשאר והתפלגות לפי קטגוריה.</p>
+            </div>
+
+            <!-- Budget Summary Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-gold/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-gray-500">תקציב יעד כולל (₪)</span>
+                        <i class="fa-solid fa-bullseye text-gold text-lg"></i>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl font-bold text-jungle">₪</span>
+                        <input type="number" id="budget-target-input" onchange="updateBudgetTarget(this.value)" class="text-2xl font-black text-jungle w-full bg-cream/60 rounded-xl px-2 py-1 border border-transparent focus:border-gold focus:outline-none">
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-gold/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-gray-500">סה״כ הוצאנו עד כה</span>
+                        <i class="fa-solid fa-receipt text-lantern text-lg"></i>
+                    </div>
+                    <div id="budget-spent-total" class="text-3xl font-black text-lantern font-heading">₪0</div>
+                </div>
+                <div class="bg-gradient-to-l from-jungle to-jungle-light text-white rounded-3xl p-5 shadow-md border border-gold/30">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-gold-light">יתרה פנויה בתקציב</span>
+                        <i class="fa-solid fa-piggy-bank text-gold text-lg"></i>
+                    </div>
+                    <div id="budget-remaining-total" class="text-3xl font-black text-white font-heading">₪0</div>
+                </div>
+            </div>
+
+            <!-- Overall Progress & Category Breakdown -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-gold/30 mb-8">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-bold text-jungle text-sm">ניצול תקציב כולל</span>
+                    <span id="budget-pct-label" class="font-black text-jungle text-sm">0%</span>
+                </div>
+                <div class="w-full h-4 bg-cream-dark rounded-full overflow-hidden mb-6">
+                    <div id="budget-progress-bar" class="h-full bg-gradient-to-l from-lantern via-gold to-jungle rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+                <h4 class="font-bold text-jungle text-sm mb-3">התפלגות לפי קטגוריה</h4>
+                <div id="budget-categories-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+            </div>
+
+            <!-- Add Expense Form -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-gold/30 mb-8">
+                <h3 class="text-lg font-bold text-jungle mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-plus text-lantern"></i> הוספת הוצאה חדשה</h3>
+                <form id="add-expense-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <input type="text" id="ex-name" required placeholder="שם ההוצאה (למשל: ארוחה ברובע)" class="lg:col-span-2 px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                    <select id="ex-category" class="px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                        <option value="טיסות">טיסות</option>
+                        <option value="מלונות">מלונות</option>
+                        <option value="אטרקציות">אטרקציות</option>
+                        <option value="אוכל">אוכל</option>
+                        <option value="שופינג">שופינג</option>
+                    </select>
+                    <div class="flex gap-1.5">
+                        <input type="number" id="ex-amount" required min="1" placeholder="סכום" class="w-full px-3 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                        <select id="ex-currency" class="px-2 py-2.5 rounded-xl bg-cream border border-gray-200 text-xs font-bold text-jungle">
+                            <option value="ILS">₪</option>
+                            <option value="VND">₫</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-jungle text-white font-bold text-sm hover:bg-jungle-light transition shadow-md">הוסף הוצאה</button>
+                </form>
+            </div>
+
+            <!-- Expenses List -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-gold/30">
+                <h3 class="text-lg font-bold text-jungle mb-4">רשימת הוצאות</h3>
+                <div id="expenses-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 5. [NEW 4] FOOD & RESTAURANTS                  -->
+        <!-- ============================================== -->
+        <section id="tab-food" class="tab-panel hidden">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <span class="text-lantern font-bold text-sm tracking-wide">קולינריה מקומית</span>
+                    <h2 class="text-3xl font-extrabold text-jungle mt-1">לוח מסעדות ואוכל רחוב</h2>
+                    <p class="text-gray-600 mt-1 text-sm sm:text-base">סמנו ״טעמנו!״ לכל מנת חובה, והוסיפו מסעדות או בתי קפה שהמליצו לכם.</p>
+                </div>
+                <div class="bg-white border border-gold/30 rounded-2xl px-4 py-2.5 shadow-sm flex items-center gap-2 self-start md:self-auto">
+                    <i class="fa-solid fa-utensils text-lantern"></i>
+                    <span id="food-progress-label" class="text-sm font-bold text-jungle">0 / 0 נטעמו</span>
+                </div>
+            </div>
+
+            <!-- Add Food Form -->
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-gold/30 mb-6">
+                <form id="add-food-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <input type="text" id="nf-name" required placeholder="שם המנה או המסעדה" class="px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                    <select id="nf-city" class="px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                        <option value="האנוי">האנוי</option>
+                        <option value="הואה">הואה</option>
+                        <option value="הוי אן">הוי אן</option>
+                        <option value="דא נאנג">דא נאנג</option>
+                        <option value="הכל">כל ויאטנם</option>
+                    </select>
+                    <input type="text" id="nf-desc" placeholder="תיאור קצר / מיקום" class="px-4 py-2.5 rounded-xl bg-cream border border-gray-200 focus:border-jungle focus:outline-none text-sm">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-lantern text-white font-bold text-sm hover:bg-lantern-dark transition shadow-md">הוסף לרשימה</button>
+                </form>
+            </div>
+
+            <div id="food-checklist-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 6. PACKING CHECKLIST                           -->
+        <!-- ============================================== -->
+        <section id="tab-checklist" class="tab-panel hidden">
+            <div class="mb-8">
+                <span class="text-lantern font-bold text-sm tracking-wide">מתכוננים להמראה</span>
+                <h2 class="text-3xl font-extrabold text-jungle mt-1">רשימת ציוד חכמה</h2>
+                <p class="text-gray-600 mt-1 text-sm sm:text-base">סמנו מה כבר ארוז, הוסיפו פריטים מותאמים אישית לכל קטגוריה ומחקו מה שלא רלוונטי.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-gold/30 mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-jungle text-gold flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-suitcase"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-jungle text-lg">סטטוס אריזה</h3>
+                            <p id="packing-counts" class="text-xs text-gray-500">0 מתוך 0 פריטים נארזו</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="toggleAddCategoryForm()" class="px-3.5 py-2 rounded-xl bg-jungle text-white text-xs font-bold hover:bg-jungle-light transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-folder-plus"></i><span>קטגוריה חדשה</span>
+                        </button>
+                        <button type="button" onclick="resetPackingChecklist()" class="px-3.5 py-2 rounded-xl bg-cream-dark text-jungle text-xs font-bold hover:bg-gray-200 transition">איפוס</button>
+                        <span id="packing-percentage" class="text-3xl font-black text-lantern font-heading mr-2">0%</span>
+                    </div>
+                </div>
+                <div class="w-full h-4 bg-cream-dark rounded-full overflow-hidden">
+                    <div id="packing-progress-bar" class="h-full bg-gradient-to-l from-lantern via-gold to-jungle rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+
+                <!-- Add Category Form -->
+                <form id="add-category-form" class="hidden mt-4 pt-4 border-t border-gray-100 flex flex-col sm:flex-row gap-2.5">
+                    <input type="text" id="nc-title" required placeholder="שם קטגוריה חדשה (למשל: ציוד צילום / חוף)" class="flex-1 px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-lantern text-white text-sm font-bold hover:bg-lantern-dark transition">צור קטגוריה</button>
+                </form>
+            </div>
+
+            <div id="checklist-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 6B. SHARED TRAVEL NOTEBOOK (NOTES)             -->
+        <!-- ============================================== -->
+        <section id="tab-notes" class="tab-panel hidden">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+                <div>
+                    <span class="text-lantern font-bold text-sm tracking-wide">רעיונות, תזכורות ורשימות</span>
+                    <h2 class="text-3xl font-extrabold text-jungle mt-1">מחברת טיול משותפת</h2>
+                    <p class="text-gray-600 mt-1 text-sm sm:text-base">כתבו פתקים חופשיים, המלצות מחברים, כתובות או כל דבר שבא לכם לזכור.</p>
+                </div>
+            </div>
+
+            <form id="add-note-form" class="bg-white rounded-3xl p-6 shadow-md border border-gold/30 mb-8 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" id="note-title" required placeholder="כותרת הפתק (למשל: חנות חייטים בהוי אן)" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm">
+                    <select id="note-city" class="px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm">
+                        <option value="כללי">כללי</option>
+                        <option value="האנוי">האנוי</option>
+                        <option value="הואה">הואה</option>
+                        <option value="הוי אן">הוי אן</option>
+                        <option value="דא נאנג">דא נאנג</option>
+                    </select>
+                </div>
+                <textarea id="note-body" rows="3" required placeholder="כתבו כאן את התוכן..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm resize-none"></textarea>
+                <div class="flex justify-end">
+                    <button type="submit" class="px-6 py-2.5 rounded-2xl bg-jungle text-white font-bold text-sm hover:bg-jungle-light transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i><span>הוסף פתק</span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 7. [NEW 2] DOCUMENTS WALLET                    -->
+        <!-- ============================================== -->
+        <section id="tab-wallet" class="tab-panel hidden">
+            <div class="mb-8">
+                <span class="text-lantern font-bold text-sm tracking-wide">הכל במקום אחד בטוח</span>
+                <h2 class="text-3xl font-extrabold text-jungle mt-1">ארנק מסמכים ומידע חיוני</h2>
+                <p class="text-gray-600 mt-1 text-sm sm:text-base">שמרו כאן מספרי טיסה, קודי הזמנה, לינק לאישור הויזה, פרטי ביטוח ומסמכים נוספים.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <form id="wallet-form" class="lg:col-span-2 bg-white rounded-3xl p-6 shadow-md border border-gold/30 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-jungle mb-1.5">מספר טיסה הלוך / חזור</label>
+                            <input type="text" id="w-flight" placeholder="למשל: LY081 / VN243" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-jungle mb-1.5">קוד הזמנה (PNR)</label>
+                            <input type="text" id="w-pnr" placeholder="למשל: ABC123" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm uppercase">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-jungle mb-1.5">סטטוס ויזה (e-Visa)</label>
+                            <select id="w-visa-status" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm">
+                                <option value="טרם הוגשה">טרם הוגשה</option>
+                                <option value="הוגשה - ממתין לאישור">הוגשה - ממתין לאישור</option>
+                                <option value="מאושרת ומודפסת ✓">מאושרת ומודפסת ✓</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-jungle mb-1.5">לינק לאישור הויזה / תיקייה</label>
+                            <input type="url" id="w-visa-link" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-jungle mb-1.5">חברת ביטוח נסיעות + מספר פוליסה ומוקד חירום</label>
+                            <input type="text" id="w-insurance" placeholder="למשל: פספורטכארד | פוליסה 1234567 | טלפון..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-jungle mb-1.5">הערות חשובות / פרטי קשר למקרה חירום</label>
+                            <textarea id="w-notes" rows="3" placeholder="כתובת מלון ראשון בהאנוי, מספר טלפון של איש קשר בארץ..." class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm resize-none"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="px-6 py-3 rounded-2xl bg-jungle text-white font-bold text-sm hover:bg-jungle-light transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i><span>שמור פרטי מסמכים</span>
+                    </button>
+                </form>
+
+                <!-- Emergency Numbers -->
+                <div class="bg-gradient-to-b from-jungle to-jungle-dark text-cream rounded-3xl p-6 shadow-xl border border-gold/30 space-y-4">
+                    <h3 class="text-xl font-bold text-gold-light flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume"></i> מספרי חירום בויאטנם
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center justify-between bg-white/10 rounded-2xl px-4 py-3">
+                            <span>משטרה</span>
+                            <span class="font-mono font-bold text-gold-light text-base">113</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-white/10 rounded-2xl px-4 py-3">
+                            <span>מכבי אש</span>
+                            <span class="font-mono font-bold text-gold-light text-base">114</span>
+                        </div>
+                        <div class="flex items-center justify-between bg-white/10 rounded-2xl px-4 py-3">
+                            <span>אמבולנס</span>
+                            <span class="font-mono font-bold text-gold-light text-base">115</span>
+                        </div>
+                        <div class="bg-white/10 rounded-2xl p-4 border border-gold/25">
+                            <div class="font-bold text-gold-light mb-1">שגרירות ישראל בהאנוי</div>
+                            <div class="text-xs text-cream/85 leading-relaxed">
+                                כתובת: Lotte Center Hanoi, 10th Floor, 54 Lieu Giai<br>
+                                טלפון: <span class="font-mono" dir="ltr">+84-24-3718-7500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extra Documents Cards -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-gold/30">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <h3 class="text-xl font-bold text-jungle flex items-center gap-2"><i class="fa-solid fa-folder-open text-lantern"></i> מסמכים וכרטיסים נוספים</h3>
+                </div>
+                <form id="add-doc-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-5">
+                    <input type="text" id="doc-title" required placeholder="שם המסמך (למשל: אישור סיור באנה הילס)" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm">
+                    <input type="text" id="doc-code" placeholder="מספר / קוד / הערה" class="px-4 py-2.5 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-lantern text-white font-bold text-sm hover:bg-lantern-dark transition">הוסף מסמך</button>
+                </form>
+                <div id="extra-docs-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-jungle-dark text-cream/80 py-8 mt-12 border-t border-gold/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-3">
+            <div class="text-gold text-xl"><i class="fa-solid fa-paper-plane"></i></div>
+            <p class="font-heading font-bold text-white text-lg">ויאטנם 2027 — המסע שלנו</p>
+            <p class="text-xs text-cream/60">כל הנתונים, ההערות, התקציב והמסמכים נשמרים מקומית במכשיר שלכם (LocalStorage).</p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                <button type="button" onclick="exportBackupJson()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-gold/25 border border-gold/30 text-xs font-bold text-gold-light transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i><span>ייצוא גיבוי JSON</span>
+                </button>
+                <label class="px-4 py-2 rounded-xl bg-white/10 hover:bg-gold/25 border border-gold/30 text-xs font-bold text-gold-light transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-upload"></i><span>ייבוא גיבוי JSON</span>
+                    <input type="file" id="import-json-input" accept="application/json,.json" onchange="importBackupJson(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        /* ==========================================
+           CONSTANTS & DEFAULT DATA
+        ========================================== */
+        const ILS_TO_VND = 6850;
+        const USD_TO_ILS = 3.7;
+        const NIGHTS_BY_CITY = { 'האנוי': 4, 'הואה': 3, 'הוי אן': 3, 'דא נאנג': 6 };
+        const BUDGET_CATEGORIES = ['טיסות', 'מלונות', 'אטרקציות', 'אוכל', 'שופינג'];
+        const DEFAULT_PIN = '1208';
+                    { id: 'act-h5', text: 'מקדש הספרות (Temple of Literature)', done: false },
+                    { id: 'act-h6', text: 'מופע בובות מים מסורתי', done: false }
+                ], note: ''
+            },
+            {
+                id: 'hue-1', dates: '15.8 – 17.8', city: 'הואה (Hue)', nightsLabel: '3 לילות',
+                subtitle: 'הבירה הקיסרית העתיקה ונהר הבשמים', accent: 'from-amber-800 to-gold-dark',
+                activities: [
+                    { id: 'act-hu1', text: 'העיר הקיסרית (Imperial Citadel)', done: false },
+                    { id: 'act-hu2', text: 'ביקור בקברי הקיסרים המרשימים', done: false },
+                    { id: 'act-hu3', text: 'פגודת ת׳יין מו (Thien Mu Pagoda)', done: false },
+                    { id: 'act-hu4', text: 'שייט שקיעה על נהר הבשמים', done: false },
+                    { id: 'act-hu5', text: 'שוק דונג בא (Dong Ba Market)', done: false }
+                ], note: ''
+            },
+            {
+                id: 'hoian-1', dates: '18.8 – 20.8', city: 'הוי אן (Hoi An)', nightsLabel: '2-3 לילות',
+                subtitle: 'עיר הפנסים הקסומה וחייטים', accent: 'from-lantern-dark to-lantern',
+                activities: [
+                    { id: 'act-ho1', text: 'שיטוט בעיר העתיקה ובפנסי הלילה', done: false },
+                    { id: 'act-ho2', text: 'הגשר היפני המקורה', done: false },
+                    { id: 'act-ho3', text: 'שייט סירות נרות על הנהר בשקיעה', done: false },
+                    { id: 'act-ho4', text: 'יער הקוקוסים ושייט בסירות סל (Basket Boats)', done: false },
+                    { id: 'act-ho5', text: 'סדנת הכנת פנסים / בישול', done: false },
+                    { id: 'act-ho6', text: 'חוף אן באנג ומקדשי מי סון', done: false }
+                ], note: ''
+            },
+            {
+                id: 'danang-1', dates: '20.8 – 26.8', city: 'דא נאנג (Da Nang)', nightsLabel: '6 לילות',
+                subtitle: 'חופים זהובים, גשר הזהב וחיי לילה', accent: 'from-teal-800 to-jungle',
+                activities: [
+                    { id: 'act-d1', text: 'חוף מי קה (My Khe Beach)', done: false },
+                    { id: 'act-d2', text: 'גשר הדרקון – מופע אש ומים בסופ״ש ב-21:00', done: false },
+                    { id: 'act-d3', text: 'באנה הילס וגשר הזהב (Golden Bridge)', done: false },
+                    { id: 'act-d4', text: 'הרי השיש (Marble Mountains)', done: false },
+                    { id: 'act-d5', text: 'חצי האי סון טרא ופסל בודהה הליידי', done: false }
+                ], note: ''
+            },
+            {
+                id: 'hanoi-2', dates: '27.8', city: 'האנוי — לילה אחרון', nightsLabel: 'חזרה לארץ',
+                subtitle: 'פרידה מתוקה וקניות אחרונות', accent: 'from-jungle-dark to-jungle',
+                activities: [
+                    { id: 'act-h2-1', text: 'קניות ומזכרות ברובע העתיק', done: false },
+                    { id: 'act-h2-2', text: 'ארוחת פרידה חגיגית', done: false },
+                    { id: 'act-h2-3', text: 'העברה לשדה התעופה נוי באי (HAN) וטיסה הביתה', done: false }
+                ], note: ''
+            }
+        ];
+
+        const DEFAULT_HOTELS = [
+            { id: 'ht-h1', name: 'Hanoi La Siesta Classic', city: 'האנוי', area: 'הרובע העתיק', tier: 'בוטיק 4★', rating: 9.4, priceIls: 420, amenities: ['ארוחת בוקר', 'ספא', 'שאטל לשדה', 'חדר כושר'] },
+            { id: 'ht-h2', name: 'Sofitel Legend Metropole', city: 'האנוי', area: 'ליד אגם הואן קיאם', tier: 'יוקרה 5★', rating: 9.6, priceIls: 1350, amenities: ['בריכה', 'ספא', 'ארוחת בוקר', 'חדר כושר'] },
+            { id: 'ht-h3', name: 'Little Charm Hanoi Hotel', city: 'האנוי', area: 'הרובע העתיק', tier: 'תקציב נוח', rating: 8.9, priceIls: 185, amenities: ['בריכה', 'ארוחת בוקר'] },
+            { id: 'ht-hu1', name: 'Azerai La Residence Hue', city: 'הואה', area: 'נהר הבשמים', tier: 'יוקרה 5★', rating: 9.5, priceIls: 920, amenities: ['בריכה', 'ספא', 'ארוחת בוקר', 'אופניים חינם'] },
+            { id: 'ht-hu2', name: 'Eldora Hotel Hue', city: 'הואה', area: 'מרכז העיר', tier: 'בוטיק 4★', rating: 9.1, priceIls: 310, amenities: ['בריכה', 'ארוחת בוקר', 'חדר כושר', 'ספא'] },
+            { id: 'ht-hu3', name: 'Hue Serene Palace Hotel', city: 'הואה', area: 'רובע פו הוי', tier: 'תקציב נוח', rating: 8.8, priceIls: 160, amenities: ['ארוחת בוקר', 'אופניים חינם'] },
+            { id: 'ht-ho1', name: 'Allegro Hoi An Luxury Hotel', city: 'הוי אן', area: 'מרחק הליכה מהעיר העתיקה', tier: 'יוקרה 5★', rating: 9.5, priceIls: 540, amenities: ['בריכה', 'ספא', 'ארוחת בוקר', 'אופניים חינם'] },
+            { id: 'ht-ho2', name: 'Little Oasis Eco Hotel', city: 'הוי אן', area: 'ליד הנהר', tier: 'בוטיק 4★', rating: 9.3, priceIls: 360, amenities: ['בריכה', 'ספא', 'ארוחת בוקר', 'שאטל לשדה'] },
+            { id: 'ht-ho3', name: 'Hoi An Historic Villa', city: 'הוי אן', area: 'מרכז הוי אן', tier: 'תקציב נוח', rating: 8.7, priceIls: 175, amenities: ['בריכה', 'אופניים חינם', 'ארוחת בוקר'] },
+            { id: 'ht-d1', name: 'InterContinental Danang Sun Peninsula', city: 'דא נאנג', area: 'חצי האי סון טרא', tier: 'יוקרה 5★', rating: 9.7, priceIls: 2100, amenities: ['חוף פרטי', 'בריכה', 'ספא', 'ארוחת בוקר'] },
+            { id: 'ht-d2', name: 'Haian Beach Hotel & Spa', city: 'דא נאנג', area: 'חוף מי קה', tier: 'בוטיק 4★', rating: 9.2, priceIls: 390, amenities: ['בריכה', 'ספא', 'ארוחת בוקר', 'שאטל לשדה'] },
+            { id: 'ht-d3', name: 'Sala Danang Beach Hotel', city: 'דא נאנג', area: 'חוף מי קה', tier: 'תקציב נוח', rating: 9.0, priceIls: 260, amenities: ['בריכה', 'ארוחת בוקר', 'חדר כושר'] }
+        ];
+
+        const DEFAULT_TRANSPORT = [
+            { id: 'tr-1', route: 'ישראל ⬅ האנוי', date: '12.8.2027', type: 'טיסה בינלאומית', icon: 'fa-plane-arrival', time: '', ref: '', note: '' },
+            { id: 'tr-2', route: 'האנוי ⬅ הואה', date: '15.8.2027', type: 'טיסת פנים (Vietnam Airlines / Vietjet)', icon: 'fa-plane', time: '', ref: '', note: '' },
+            { id: 'tr-3', route: 'הואה ⬅ הוי אן (דרך מעבר האי ואן)', date: '18.8.2027', type: 'רכב פרטי עם נהג / רכבת נופית', icon: 'fa-car-side', time: '', ref: '', note: 'עצירה לתצפית במעבר האי ואן וחוף לאנג קו' },
+            { id: 'tr-4', route: 'הוי אן ⬅ דא נאנג', date: '20.8.2027', type: 'מונית / Grab (כ-45 דק׳)', icon: 'fa-taxi', time: '', ref: '', note: '' },
+            { id: 'tr-5', route: 'דא נאנג ⬅ האנוי', date: '26.8 / 27.8', type: 'טיסת פנים', icon: 'fa-plane-departure', time: '', ref: '', note: '' },
+            { id: 'tr-6', route: 'האנוי ⬅ ישראל', date: '27.8 / 28.8', type: 'טיסה בינלאומית הביתה', icon: 'fa-house', time: '', ref: '', note: '' }
+        ];
+
+        const DEFAULT_FOOD = [
+            { id: 'f-1', name: 'Pho Bo (פו בו)', desc: 'מרק אטריות האורז הלאומי עם בקר ועשבי תיבול', city: 'האנוי', tried: false },
+            { id: 'f-2', name: 'Bun Cha (בון צ׳ה)', desc: 'קציצות בשר על הגריל עם אטריות אורז ורוטב מתוק-חריף', city: 'האנוי', tried: false },
+            { id: 'f-3', name: 'Egg Coffee (קפה ביצה)', desc: 'קפה שחור חזק עם קצף חלמון ביצה וחלב מרוכז', city: 'האנוי', tried: false },
+            { id: 'f-4', name: 'Bun Bo Hue (בון בו הואה)', desc: 'מרק אטריות פיקנטי ועשיר הייחודי לעיר הואה', city: 'הואה', tried: false },
+            { id: 'f-5', name: 'Cao Lau (קאו לאו)', desc: 'מנת אטריות עבות עם חזיר, קרוטונים ועלים טריים', city: 'הוי אן', tried: false },
+            { id: 'f-6', name: 'White Rose Dumplings', desc: 'כיסוני אורז עדינים במילוי שרימפס הייחודיים להוי אן', city: 'הוי אן', tried: false },
+            { id: 'f-7', name: 'Banh Mi (באן מי)', desc: 'בגט ויאטנמי פריך במילוי בשר, ירקות כבושים ורוטב', city: 'הכל', tried: false },
+            { id: 'f-8', name: 'Mi Quang (מי קוואנג)', desc: 'אטריות כורכום מפורסמות במרכז ויאטנם עם פירות ים/עוף', city: 'דא נאנג', tried: false }
+        ];
+
+        const DEFAULT_PACKING = [
+            {
+                id: 'cat-docs', title: 'מסמכים וויזה', icon: 'fa-passport',
+                items: [
+                    { id: 'p-1', text: 'דרכון בתוקף (מעל 6 חודשים)', packed: false },
+                    { id: 'p-2', text: 'אישור e-Visa מודפס + עותק בטלפון', packed: false },
+                    { id: 'p-3', text: 'ביטוח נסיעות מקיף', packed: false },
+                    { id: 'p-4', text: 'צילומי מסמכים וכרטיסי טיסה', packed: false }
+                ]
+            },
+            {
+                id: 'cat-clothes', title: 'ביגוד לקיץ ולמקדשים', icon: 'fa-shirt',
+                items: [
+                    { id: 'p-5', text: 'בגדים קלים ונושמים ללחות', packed: false },
+                    { id: 'p-6', text: 'בגד צנוע לכיסוי כתפיים וברכיים', packed: false },
+                    { id: 'p-7', text: 'בגדי ים וכובע שמש', packed: false },
+                    { id: 'p-8', text: 'פונצ׳ו / מעיל גשם קליל', packed: false }
+                ]
+            },
+            {
+                id: 'cat-health', title: 'עזרה ראשונה ותרופות', icon: 'fa-kit-medical',
+                items: [
+                    { id: 'p-12', text: 'דוחה יתושים חזק', packed: false },
+                    { id: 'p-13', text: 'קרם הגנה SPF 50+', packed: false },
+                    { id: 'p-14', text: 'תרופות קבועות וכדורים לכאב ראש/בטן', packed: false },
+                    { id: 'p-15', text: 'פלסטרים, משחת פניסטיל ומגבונים', packed: false }
+                ]
+            },
+            {
+                id: 'cat-tech', title: 'אלקטרוניקה וטיסה', icon: 'fa-plug',
+                items: [
+                    { id: 'p-17', text: 'מתאם חשמל אוניברסלי', packed: false },
+                    { id: 'p-18', text: 'סוללה ניידת (Power Bank) בתיק יד', packed: false },
+                    { id: 'p-19', text: 'התקנת eSIM לויאטנם', packed: false },
+                    { id: 'p-20', text: 'אוזניות לטיסה וכרית צוואר', packed: false }
+                ]
+            }
+        ];
+
+        /* ==========================================
+           STATE & STORAGE
+        ========================================== */
+        function loadData(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+            } catch (e) {
+                return JSON.parse(JSON.stringify(fallback));
+            }
+        }
+        function saveData(key, data) {
+            try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+        }
+
+        let timelineData = loadData('vn27_timeline', DEFAULT_TIMELINE);
+        let hotelsData = loadData('vn27_hotels', DEFAULT_HOTELS);
+        let selectedHotels = loadData('vn27_selected_hotels', {});
+        let transportData = loadData('vn27_transport', DEFAULT_TRANSPORT);
+        let foodData = loadData('vn27_food', DEFAULT_FOOD);
+        let packingData = loadData('vn27_packing', DEFAULT_PACKING);
+        let budgetTarget = loadData('vn27_budget_target', 18000);
+        let expensesData = loadData('vn27_expenses', []);
+        let walletData = loadData('vn27_wallet', { flight: '', pnr: '', visaStatus: 'טרם הוגשה', visaLink: '', insurance: '', notes: '' });
+        let extraDocsData = loadData('vn27_extra_docs', []);
+        let notesData = loadData('vn27_notes', [
+            { id: 'n-1', title: 'רעיונות למזכרות', city: 'כללי', body: 'קפה ויאטנמי, פנסים מתקפלים מהוי אן, חליפות/חולצות בהזמנה אישית.', updatedAt: '12.8.2027' }
+        ]);
+        let activeHotelCityFilter = 'הכל';
+
+        /* ==========================================
+           PIN LOCK SCREEN (1208)
+        ========================================== */
+        function getStoredPin() {
+            return localStorage.getItem('vn27_pin_code') || DEFAULT_PIN;
+        }
+        function getPinBoxes() {
+            return Array.from(document.querySelectorAll('#pin-boxes .pin-box'));
+        }
+        function getPinValue() {
+            return getPinBoxes().map(b => b.value).join('');
+        }
+        function clearPinBoxes(focusFirst = true) {
+            const boxes = getPinBoxes();
+            boxes.forEach(b => b.value = '');
+            if (focusFirst && boxes[0]) boxes[0].focus();
+        }
+        function keypadPress(digit) {
+            const boxes = getPinBoxes();
+            const empty = boxes.find(b => !b.value);
+            if (empty) empty.value = digit;
+            if (getPinValue().length === 4) submitPin();
+        }
+        function keypadBackspace() {
+            const boxes = getPinBoxes();
+            for (let i = boxes.length - 1; i >= 0; i--) {
+                if (boxes[i].value) {
+                    boxes[i].value = '';
+                    boxes[i].focus();
+                    break;
+                }
+            }
+        }
+        function keypadClear() {
+            document.getElementById('pin-error').textContent = '';
+            clearPinBoxes(true);
+        }
+        function submitPin() {
+            const entered = getPinValue();
+            const errEl = document.getElementById('pin-error');
+            if (entered.length < 4) {
+                errEl.textContent = 'יש להזין קוד בן 4 ספרות.';
+                return;
+            }
+            if (entered === getStoredPin()) {
+                errEl.textContent = '';
+                const remember = document.getElementById('pin-remember').checked;
+                if (remember) {
+                    localStorage.setItem('vn27_unlocked', 'true');
+                } else {
+                    sessionStorage.setItem('vn27_unlocked', 'true');
+                }
+                document.getElementById('lock-screen').classList.add('hidden');
+                showToast('ברוכים הבאים לויאטנם 2027!');
+            } else {
+                errEl.textContent = 'קוד שגוי. נסו שוב (ברירת מחדל: 1208).';
+                const boxesEl = document.getElementById('pin-boxes');
+                boxesEl.classList.remove('animate-shake');
+                void boxesEl.offsetWidth;
+                boxesEl.classList.add('animate-shake');
+                clearPinBoxes(true);
+            }
+        }
+        function lockSite() {
+            localStorage.removeItem('vn27_unlocked');
+            sessionStorage.removeItem('vn27_unlocked');
+            document.getElementById('pin-error').textContent = '';
+            clearPinBoxes(true);
+            document.getElementById('lock-screen').classList.remove('hidden');
+        }
+        function toggleChangePinPanel() {
+            document.getElementById('change-pin-panel').classList.toggle('hidden');
+        }
+        function saveNewPin() {
+            const val = document.getElementById('new-pin-input').value.trim();
+            if (!/^\d{4}$/.test(val)) {
+                showToast('הקוד חייב להכיל בדיוק 4 ספרות', 'info');
+                return;
+            }
+            localStorage.setItem('vn27_pin_code', val);
+            document.getElementById('new-pin-input').value = '';
+            document.getElementById('change-pin-panel').classList.add('hidden');
+            showToast('קוד ה-PIN עודכן בהצלחה');
+        }
+        function resetPinToDefault() {
+            localStorage.setItem('vn27_pin_code', DEFAULT_PIN);
+            showToast('קוד ה-PIN אופס ל-1208');
+        }
+        function initPinScreen() {
+            const isUnlocked = localStorage.getItem('vn27_unlocked') === 'true' || sessionStorage.getItem('vn27_unlocked') === 'true';
+            if (isUnlocked) {
+                document.getElementById('lock-screen').classList.add('hidden');
+            }
+            const boxes = getPinBoxes();
+            boxes.forEach((box, idx) => {
+                box.addEventListener('input', (e) => {
+                    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 1);
+                    document.getElementById('pin-error').textContent = '';
+                    if (e.target.value && idx < boxes.length - 1) boxes[idx + 1].focus();
+                    if (getPinValue().length === 4) submitPin();
+                });
+                box.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && !box.value && idx > 0) boxes[idx - 1].focus();
+                    if (e.key === 'Enter') submitPin();
+                });
+            });
+        }
+
+        /* ==========================================
+           1. TIMELINE
+        ========================================== */
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = '';
+            let totalActs = 0, doneActs = 0;
+
+            timelineData.forEach(stop => {
+                totalActs += stop.activities.length;
+                const stopDone = stop.activities.filter(a => a.done).length;
+                doneActs += stopDone;
+                container.insertAdjacentHTML('beforeend', `
+                    <article class="relative pr-10 md:pr-20">
+                        <div class="absolute right-1.5 md:right-5 top-6 w-5 h-5 rounded-full bg-gold border-4 border-cream shadow-md z-10"></div>
+                        <div class="bg-white rounded-3xl shadow-md border border-gold/25 overflow-hidden">
+                            <div class="bg-gradient-to-l ${stop.accent} text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-2 text-gold-light text-xs font-bold mb-1">
+                                        <i class="fa-regular fa-calendar"></i><span>${stop.dates}</span>
+                                        <span class="bg-white/15 text-white px-2.5 py-0.5 rounded-full text-[11px]">${stop.nightsLabel}</span>
+                                    </div>
+                                    <h3 class="text-xl sm:text-2xl font-extrabold">${stop.city}</h3>
+                                    <p class="text-xs sm:text-sm text-cream/85 mt-0.5">${stop.subtitle}</p>
+                                </div>
+                                <div class="self-start sm:self-center bg-black/20 rounded-2xl px-3.5 py-2 text-xs font-bold">
+                                    <i class="fa-solid fa-check text-gold-light ml-1"></i>${stopDone} / ${stop.activities.length} הושלמו
+                                </div>
+                            </div>
+                            <div class="p-5 sm:p-6">
+                                <ul class="space-y-2 mb-5">
+                                    ${stop.activities.map(act => `
+                                        <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-cream ${act.done ? 'bg-jungle/5' : ''}">
+                                            <div onclick="toggleActivity('${stop.id}', '${act.id}')" class="flex items-start gap-3 cursor-pointer flex-1">
+                                                <div class="w-5 h-5 mt-0.5 rounded-md border-2 flex items-center justify-center shrink-0 ${act.done ? 'bg-jungle border-jungle text-white' : 'border-gold/60 bg-white'}">
+                                                    ${act.done ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                                                </div>
+                                                <span class="text-sm sm:text-base ${act.done ? 'line-through text-gray-400' : 'text-gray-800 font-medium'}">${act.text}</span>
+                                            </div>
+                                            <div class="flex items-center gap-1 shrink-0">
+                                                <button type="button" onclick="editActivity('${stop.id}', '${act.id}')" title="ערוך" class="text-gray-400 hover:text-jungle p-1.5"><i class="fa-regular fa-pen-to-square text-xs"></i></button>
+                                                <button type="button" onclick="deleteActivity('${stop.id}', '${act.id}')" title="מחק" class="text-gray-400 hover:text-lantern p-1.5"><i class="fa-regular fa-trash-can text-xs"></i></button>
+                                            </div>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                                <form onsubmit="addActivity(event, '${stop.id}')" class="flex gap-2 mb-5">
+                                    <input type="text" required placeholder="+ הוסף תחנה או אטרקציה ל${stop.city}..." class="flex-1 px-4 py-2 rounded-xl bg-cream border border-gold/30 focus:border-jungle focus:outline-none text-sm">
+                                    <button type="submit" class="px-4 py-2 rounded-xl bg-jungle text-white text-xs font-bold hover:bg-jungle-light transition">הוסף</button>
+                                </form>
+                                <div class="pt-4 border-t border-gray-100">
+                                    <label class="text-xs font-bold text-jungle flex items-center gap-1.5 mb-2"><i class="fa-regular fa-note-sticky text-lantern"></i>הערה אישית:</label>
+                                    <textarea rows="2" placeholder="כתבו כאן הערות, שעות פתיחה או טיפים..." onchange="saveStopNote('${stop.id}', this.value)" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-gold/25 focus:border-jungle focus:outline-none text-sm resize-none">${stop.note || ''}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `);
+            });
+            document.getElementById('timeline-progress-text').textContent = `${doneActs} מתוך ${totalActs}`;
+        }
+        function toggleActivity(stopId, actId) {
+            const act = timelineData.find(s => s.id === stopId)?.activities.find(a => a.id === actId);
+            if (!act) return;
+            act.done = !act.done;
+            saveData('vn27_timeline', timelineData);
+            renderTimeline();
+        }
+        function saveStopNote(stopId, value) {
+            const stop = timelineData.find(s => s.id === stopId);
+            if (!stop) return;
+            stop.note = value;
+            saveData('vn27_timeline', timelineData);
+            showToast('ההערה נשמרה בהצלחה');
+        }
+        function addActivity(e, stopId) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            const text = input.value.trim();
+            if (!text) return;
+            const stop = timelineData.find(s => s.id === stopId);
+            if (!stop) return;
+            stop.activities.push({ id: 'act-c-' + Date.now(), text, done: false });
+            saveData('vn27_timeline', timelineData);
+            renderTimeline();
+            showToast('תחנה חדשה נוספה ללו״ז');
+        }
+        function editActivity(stopId, actId) {
+            const act = timelineData.find(s => s.id === stopId)?.activities.find(a => a.id === actId);
+            if (!act) return;
+            const updated = prompt('עריכת תחנה/אטרקציה:', act.text);
+            if (updated && updated.trim()) {
+                act.text = updated.trim();
+                saveData('vn27_timeline', timelineData);
+                renderTimeline();
+                showToast('התחנה עודכנה');
+            }
+        }
+        function deleteActivity(stopId, actId) {
+            openConfirm('מחיקת תחנה', 'להסיר תחנה זו מהלו״ז?', () => {
+                const stop = timelineData.find(s => s.id === stopId);
+                if (!stop) return;
+                stop.activities = stop.activities.filter(a => a.id !== actId);
+                saveData('vn27_timeline', timelineData);
+                renderTimeline();
+            });
+        }
+                        <div class="px-5 pb-5 flex gap-2">
+                            <button onclick="selectHotel('${hotel.city}', '${hotel.id}')" class="flex-1 py-2.5 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 transition ${isSelected ? 'bg-lantern text-white shadow-md' : 'bg-jungle/5 text-jungle hover:bg-jungle hover:text-white border border-jungle/15'}">
+                                <i class="fa-solid ${isSelected ? 'fa-circle-check' : 'fa-heart'}"></i><span>${isSelected ? 'הבחירה שלנו!' : 'סמן כבחירה שלנו'}</span>
+                            </button>
+                            <button onclick="editHotel('${hotel.id}')" title="ערוך מלון" class="px-3.5 py-2.5 rounded-2xl bg-cream text-jungle hover:bg-gold/25 border border-gold/30 transition"><i class="fa-regular fa-pen-to-square"></i></button>
+                        </div>
+                    </div>
+                `);
+            });
+            updateHotelSummary();
+        }
+        function editHotel(hotelId) {
+            const h = hotelsData.find(x => x.id === hotelId);
+            if (!h) return;
+            const newName = prompt('שם המלון:', h.name);
+            if (!newName || !newName.trim()) return;
+            const newPrice = prompt('מחיר ללילה (₪):', h.priceIls);
+            const parsedPrice = parseInt(newPrice, 10);
+            h.name = newName.trim();
+            if (!isNaN(parsedPrice) && parsedPrice > 0) h.priceIls = parsedPrice;
+            saveData('vn27_hotels', hotelsData);
+            renderHotels();
+            showToast('פרטי המלון עודכנו');
+        }
+
+        /* ==========================================
+           4. BUDGET & EXPENSES
+        ========================================== */
+        function updateBudgetTarget(val) {
+            budgetTarget = Math.max(100, parseInt(val, 10) || 18000);
+            saveData('vn27_budget_target', budgetTarget);
+            renderBudget();
+        }
+        function renderBudget() {
+            document.getElementById('budget-target-input').value = budgetTarget;
+            const totalSpent = expensesData.reduce((sum, e) => sum + e.amountIls, 0);
+            const remaining = budgetTarget - totalSpent;
+            const pct = Math.min(100, Math.round((totalSpent / budgetTarget) * 100));
+
+            document.getElementById('budget-spent-total').textContent = `₪${Math.round(totalSpent).toLocaleString()}`;
+            document.getElementById('budget-remaining-total').textContent = `₪${Math.round(remaining).toLocaleString()}`;
+            document.getElementById('budget-pct-label').textContent = `${pct}%`;
+            document.getElementById('budget-progress-bar').style.width = `${pct}%`;
+
+            // Categories
+            this.reset(); toggleAddHotelForm(); filterHotels('הכל');
+            showToast('המלון נוסף למאגר!');
+        });
+
+        /* ==========================================
+           3. TRANSPORT
+        ========================================== */
+        function renderTransport() {
+            const grid = document.getElementById('transport-grid');
+            grid.innerHTML = '';
+            const sectionHeader = document.querySelector('#tab-transport .mb-8');
+            if (sectionHeader && !document.getElementById('add-transport-btn')) {
+                const btn = document.createElement('button');
+                btn.id = 'add-transport-btn';
+                btn.type = 'button';
+                btn.onclick = addTransportLeg;
+                btn.className = 'mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-jungle text-white text-xs font-bold hover:bg-jungle-light transition';
+                btn.innerHTML = '<i class="fa-solid fa-plus"></i><span>הוסף מקטע תחבורה</span>';
+                sectionHeader.appendChild(btn);
+            }
+        function updateTransport(id, field, val) {
+            const tr = transportData.find(x => x.id === id);
+            if (!tr) return;
+            tr[field] = val;
+            saveData('vn27_transport', transportData);
+            showToast('פרטי התחבורה עודכנו');
+        }
+        function addTransportLeg() {
+            const route = prompt('מסלול (למשל: דא נאנג ⬅ הוי אן):');
+            if (!route || !route.trim()) return;
+            transportData.push({
+                id: 'tr-c-' + Date.now(),
+                route: route.trim(),
+                date: '',
+                type: 'מונית / Grab',
+                icon: 'fa-route',
+                time: '',
+                ref: '',
+                note: ''
+            });
+            saveData('vn27_transport', transportData);
+            renderTransport();
+            showToast('מקטע תחבורה נוסף');
+        }
+        document.getElementById('add-expense-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('ex-name').value.trim();
+            const category = document.getElementById('ex-category').value;
+            const amount = parseFloat(document.getElementById('ex-amount').value);
+            const currency = document.getElementById('ex-currency').value;
+            const amountIls = currency === 'VND' ? amount / ILS_TO_VND : amount;
+
+            expensesData.unshift({ id: 'ex-' + Date.now(), name, category, origAmount: amount, origCurrency: currency, amountIls });
+            saveData('vn27_expenses', expensesData);
+            this.reset();
+            renderBudget();
+            showToast('ההוצאה נוספה לתקציב');
+        });
+        function deleteExpense(id) {
+            openConfirm('מחיקת הוצאה', 'להסיר הוצאה זו מרשימת התקציב?', () => {
+                expensesData = expensesData.filter(e => e.id !== id);
+                saveData('vn27_expenses', expensesData);
+                renderBudget();
+            });
+        }
+
+        /* ==========================================
+           5. FOOD & RESTAURANTS
+        ========================================== */
+        function renderFood() {
+            const container = document.getElementById('food-checklist-container');
+            container.innerHTML = '';
+            const triedCount = foodData.filter(f => f.tried).length;
+            document.getElementById('food-progress-label').textContent = `${triedCount} / ${foodData.length} נטעמו`;
+
+            foodData.forEach(food => {
+                container.insertAdjacentHTML('beforeend', `
+                    <div onclick="toggleFood('${food.id}')" class="flex items-start gap-3 p-4 rounded-2xl bg-white border cursor-pointer shadow-sm transition ${food.tried ? 'border-jungle/30 bg-jungle/5' : 'border-gold/25 hover:border-gold'}">
+                        <div class="w-6 h-6 mt-0.5 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${food.tried ? 'bg-lantern border-lantern text-white' : 'border-gold/60 bg-white'}">
+                            ${food.tried ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span onclick="toggleFood('${food.id}')" class="font-bold text-sm sm:text-base ${food.tried ? 'line-through text-gray-400' : 'text-jungle'}">${food.name}</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cream text-jungle border border-gold/30">${food.city}</span>
+                                    <button type="button" onclick="event.stopPropagation(); editFood('${food.id}')" class="text-gray-400 hover:text-jungle p-1"><i class="fa-regular fa-pen-to-square text-xs"></i></button>
+                                    <button type="button" onclick="event.stopPropagation(); deleteFood('${food.id}')" class="text-gray-400 hover:text-lantern p-1"><i class="fa-regular fa-trash-can text-xs"></i></button>
+                                </div>
+                            </div>
+                            <p onclick="toggleFood('${food.id}')" class="text-xs text-gray-500 mt-1">${food.desc || ''}</p>
+                        </div>
+                    </div>
+                `);
+            });
+        }
+        function editFood(id) {
+            const f = foodData.find(x => x.id === id);
+            if (!f) return;
+            const name = prompt('שם המנה או המסעדה:', f.name);
+            if (!name || !name.trim()) return;
+            f.name = name.trim();
+            saveData('vn27_food', foodData);
+            renderFood();
+            showToast('המנה עודכנה');
+        }
+        function deleteFood(id) {
+            openConfirm('מחיקת מנה', 'להסיר מנה זו מלוח האוכל?', () => {
+                foodData = foodData.filter(x => x.id !== id);
+                saveData('vn27_food', foodData);
+                renderFood();
+            });
+        }
+        function toggleFood(id) {
+            const item = foodData.find(f => f.id === id);
+            if (!item) return;
+            item.tried = !item.tried;
+            saveData('vn27_food', foodData);
+            renderFood();
+        }
+        document.getElementById('add-food-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            foodData.unshift({
+                id: 'f-c-' + Date.now(),
+                name: document.getElementById('nf-name').value.trim(),
+                city: document.getElementById('nf-city').value,
+                desc: document.getElementById('nf-desc').value.trim(),
+                tried: false
+            });
+            saveData('vn27_food', foodData);
+            this.reset();
+            renderFood();
+            showToast('נוסף ללוח האוכל!');
+        });
+
+        /* ==========================================
+           6. PACKING CHECKLIST
+        ========================================== */
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = '';
+            let total = 0, packed = 0;
+
+            packingData.forEach(cat => {
+                total += cat.items.length;
+                packed += cat.items.filter(i => i.packed).length;
+                container.insertAdjacentHTML('beforeend', `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-gold/25 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-jungle/10 text-jungle flex items-center justify-center text-lg"><i class="fa-solid ${cat.icon}"></i></div>
+                                    <h3 class="font-bold text-jungle text-lg">${cat.title}</h3>
+                                </div>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cream text-jungle">${cat.items.filter(i => i.packed).length}/${cat.items.length}</span>
+                            </div>
+                            <ul class="space-y-2 mb-4">
+                                ${cat.items.map(item => `
+                                    <li class="group flex items-center justify-between gap-2 p-2 rounded-xl hover:bg-cream">
+                                        <div onclick="togglePackItem('${cat.id}', '${item.id}')" class="flex items-center gap-3 cursor-pointer flex-1">
+                                            <div class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 ${item.packed ? 'bg-lantern border-lantern text-white' : 'border-gold/60 bg-white'}">
+                                                ${item.packed ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                                            </div>
+                                            <span class="text-sm ${item.packed ? 'line-through text-gray-400' : 'text-gray-800 font-medium'}">${item.text}</span>
+                                        </div>
+                                        <button onclick="requestDeletePackItem('${cat.id}', '${item.id}')" class="text-gray-300 hover:text-lantern p-1"><i class="fa-regular fa-trash-can text-xs"></i></button>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        <form onsubmit="addPackItem(event, '${cat.id}')" class="flex gap-2 mt-2 pt-3 border-t border-gray-100">
+                            <input type="text" placeholder="הוסף פריט חדש..." required class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-gold/25 focus:border-jungle focus:outline-none text-xs sm:text-sm">
+                            <button type="submit" class="px-3.5 py-2 rounded-xl bg-jungle text-white text-xs font-bold hover:bg-jungle-light"><i class="fa-solid fa-plus"></i></button>
+                        </form>
+                    </div>
+                `);
+            });
+            const pct = total ? Math.round((packed / total) * 100) : 0;
+            document.getElementById('packing-percentage').textContent = `${pct}%`;
+            document.getElementById('packing-progress-bar').style.width = `${pct}%`;
+            document.getElementById('packing-counts').textContent = `${packed} מתוך ${total} פריטים נארזו`;
+        }
+        function togglePackItem(catId, itemId) {
+            const item = packingData.find(c => c.id === catId)?.items.find(i => i.id === itemId);
+            if (!item) return;
+            item.packed = !item.packed;
+            saveData('vn27_packing', packingData);
+            renderChecklist();
+        }
+        function addPackItem(e, catId) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            const text = input.value.trim();
+            if (!text) return;
+            packingData.find(c => c.id === catId).items.push({ id: 'p-c-' + Date.now(), text, packed: false });
+            saveData('vn27_packing', packingData);
+            renderChecklist();
+            showToast('פריט נוסף לרשימת הציוד');
+        }
+        function requestDeletePackItem(catId, itemId) {
+            openConfirm('מחיקת פריט', 'האם למחוק פריט זה מרשימת הציוד?', () => {
+                const cat = packingData.find(c => c.id === catId);
+                cat.items = cat.items.filter(i => i.id !== itemId);
+                saveData('vn27_packing', packingData);
+                renderChecklist();
+            });
+        }
+        function toggleAddCategoryForm() {
+            document.getElementById('add-category-form').classList.toggle('hidden');
+        }
+        document.getElementById('add-category-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('nc-title').value.trim();
+            if (!title) return;
+            packingData.push({ id: 'cat-c-' + Date.now(), title, icon: 'fa-box-open', items: [] });
+            saveData('vn27_packing', packingData);
+            this.reset();
+            toggleAddCategoryForm();
+            renderChecklist();
+            showToast('קטגוריה חדשה נוצרה');
+        });
+        function resetPackingChecklist() {
+            openConfirm('איפוס רשימת ציוד', 'לאפס את רשימת הציוד לברירת המחדל?', () => {
+                packingData = JSON.parse(JSON.stringify(DEFAULT_PACKING));
+                saveData('vn27_packing', packingData);
+                renderChecklist();
+                showToast('רשימת הציוד אופסה');
+            });
+        }
+
+        /* ==========================================
+           6B. SHARED TRAVEL NOTEBOOK (NOTES)
+        ========================================== */
+        function renderNotes() {
+            const grid = document.getElementById('notes-grid');
+            if (!notesData.length) {
+                grid.innerHTML = '<p class="text-sm text-gray-400 col-span-full text-center py-8">אין עדיין פתקים במחברת. הוסיפו את הפתק הראשון למעלה!</p>';
+                return;
+            }
+            grid.innerHTML = notesData.map(n => `
+                <article class="bg-white rounded-3xl p-5 shadow-md border border-gold/25 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cream text-jungle border border-gold/30">${n.city || 'כללי'}</span>
+                            <span class="text-[11px] text-gray-400">${n.updatedAt || ''}</span>
+                        </div>
+                        <h3 class="font-extrabold text-jungle text-lg mb-2">${n.title}</h3>
+                        <p class="text-sm text-gray-700 whitespace-pre-line leading-relaxed">${n.body}</p>
+                    </div>
+                    <div class="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-gray-100">
+                        <button type="button" onclick="editNote('${n.id}')" class="px-3 py-1.5 rounded-xl bg-cream text-jungle text-xs font-bold hover:bg-gold/20 transition"><i class="fa-regular fa-pen-to-square ml-1"></i>ערוך</button>
+                        <button type="button" onclick="deleteNote('${n.id}')" class="px-3 py-1.5 rounded-xl bg-lantern/10 text-lantern text-xs font-bold hover:bg-lantern hover:text-white transition"><i class="fa-regular fa-trash-can ml-1"></i>מחק</button>
+                    </div>
+                </article>
+            `).join('');
+        }
+        document.getElementById('add-note-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            notesData.unshift({
+                id: 'n-' + Date.now(),
+                title: document.getElementById('note-title').value.trim(),
+                city: document.getElementById('note-city').value,
+                body: document.getElementById('note-body').value.trim(),
+                updatedAt: new Date().toLocaleDateString('he-IL')
+            });
+            saveData('vn27_notes', notesData);
+            this.reset();
+            renderNotes();
+            showToast('הפתק נשמר במחברת');
+        });
+        function editNote(id) {
+            const n = notesData.find(x => x.id === id);
+            if (!n) return;
+            const title = prompt('כותרת הפתק:', n.title);
+            if (!title || !title.trim()) return;
+            const body = prompt('תוכן הפתק:', n.body);
+            if (body === null) return;
+            n.title = title.trim();
+            n.body = body.trim();
+            n.updatedAt = new Date().toLocaleDateString('he-IL');
+            saveData('vn27_notes', notesData);
+            renderNotes();
+            showToast('הפתק עודכן');
+        }
+        function deleteNote(id) {
+            openConfirm('מחיקת פתק', 'למחוק פתק זה מהמחברת?', () => {
+                notesData = notesData.filter(x => x.id !== id);
+                saveData('vn27_notes', notesData);
+                renderNotes();
+            });
+        }
+
+        /* ==========================================
+           7. WALLET & EXTRA DOCS
+        ========================================== */
+        function renderExtraDocs() {
+            const list = document.getElementById('extra-docs-list');
+            if (!extraDocsData.length) {
+                list.innerHTML = '<p class="text-xs text-gray-400 col-span-full">אין מסמכים נוספים שמורים.</p>';
+                return;
+            }
+            list.innerHTML = extraDocsData.map(d => `
+                <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream/70 border border-gold/25">
+                    <div>
+                        <div class="font-bold text-sm text-jungle">${d.title}</div>
+                        <div class="text-xs text-gray-500 font-mono">${d.code || ''}</div>
+                    </div>
+                    <button type="button" onclick="deleteExtraDoc('${d.id}')" class="text-gray-400 hover:text-lantern p-1"><i class="fa-regular fa-trash-can"></i></button>
+                </div>
+            `).join('');
+        }
+        document.getElementById('add-doc-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            extraDocsData.unshift({
+                id: 'doc-' + Date.now(),
+                title: document.getElementById('doc-title').value.trim(),
+                code: document.getElementById('doc-code').value.trim()
+            });
+            saveData('vn27_extra_docs', extraDocsData);
+            this.reset();
+            renderExtraDocs();
+            showToast('המסמך נוסף לארנק');
+        });
+        function deleteExtraDoc(id) {
+            extraDocsData = extraDocsData.filter(d => d.id !== id);
+            saveData('vn27_extra_docs', extraDocsData);
+            renderExtraDocs();
+        }
+
+        /* ==========================================
+           BACKUP JSON EXPORT / IMPORT
+        ========================================== */
+        function exportBackupJson() {
+            const backup = {
+                exportedAt: new Date().toISOString(),
+                timelineData, hotelsData, selectedHotels, transportData,
+                foodData, packingData, notesData, budgetTarget, expensesData,
+                walletData, extraDocsData
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'vietnam-2027-backup.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('קובץ הגיבוי הורד בהצלחה');
+        }
+        function importBackupJson(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.timelineData) { timelineData = data.timelineData; saveData('vn27_timeline', timelineData); }
+                    if (data.hotelsData) { hotelsData = data.hotelsData; saveData('vn27_hotels', hotelsData); }
+                    if (data.selectedHotels) { selectedHotels = data.selectedHotels; saveData('vn27_selected_hotels', selectedHotels); }
+                    if (data.transportData) { transportData = data.transportData; saveData('vn27_transport', transportData); }
+                    if (data.foodData) { foodData = data.foodData; saveData('vn27_food', foodData); }
+                    if (data.packingData) { packingData = data.packingData; saveData('vn27_packing', packingData); }
+                    if (data.notesData) { notesData = data.notesData; saveData('vn27_notes', notesData); }
+                    if (typeof data.budgetTarget === 'number') { budgetTarget = data.budgetTarget; saveData('vn27_budget_target', budgetTarget); }
+                    if (data.expensesData) { expensesData = data.expensesData; saveData('vn27_expenses', expensesData); }
+                    if (data.walletData) { walletData = data.walletData; saveData('vn27_wallet', walletData); }
+                    if (data.extraDocsData) { extraDocsData = data.extraDocsData; saveData('vn27_extra_docs', extraDocsData); }
+                    renderTimeline(); renderHotels(); renderTransport(); renderBudget(); renderFood(); renderChecklist(); renderNotes(); loadWallet(); renderExtraDocs();
+                    showToast('הגיבוי שוחזר בהצלחה!');
+                } catch (err) {
+                    showToast('קובץ JSON לא תקין', 'info');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+        document.getElementById('wallet-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            walletData = {
+                flight: document.getElementById('w-flight').value.trim(),
+                pnr: document.getElementById('w-pnr').value.trim(),
+                visaStatus: document.getElementById('w-visa-status').value,
+                visaLink: document.getElementById('w-visa-link').value.trim(),
+                insurance: document.getElementById('w-insurance').value.trim(),
+                notes: document.getElementById('w-notes').value.trim()
+            };
+            saveData('vn27_wallet', walletData);
+            showToast('ארנק המסמכים נשמר בהצלחה!');
+        });
+
+        /* ==========================================
+           8. CURRENCY CONVERTER
+        ========================================== */
+        function convertCurrency(source) {
+            const ilsEl = document.getElementById('conv-ils');
+            const vndEl = document.getElementById('conv-vnd');
+            const usdEl = document.getElementById('conv-usd');
+            if (source === 'ILS') {
+                const ils = parseFloat(ilsEl.value) || 0;
+                vndEl.value = Math.round(ils * ILS_TO_VND);
+                usdEl.value = (ils / USD_TO_ILS).toFixed(2);
+            } else if (source === 'VND') {
+                const ils = (parseFloat(vndEl.value) || 0) / ILS_TO_VND;
+                ilsEl.value = ils.toFixed(2);
+                usdEl.value = (ils / USD_TO_ILS).toFixed(2);
+            } else if (source === 'USD') {
+                const ils = (parseFloat(usdEl.value) || 0) * USD_TO_ILS;
+                ilsEl.value = ils.toFixed(2);
+                vndEl.value = Math.round(ils * ILS_TO_VND);
+            }
+        }
+        function setQuickVnd(amount) {
+            document.getElementById('conv-vnd').value = amount;
+            convertCurrency('VND');
+        }
+
+        /* ==========================================
+           INIT
+        ========================================== */
+        window.addEventListener('DOMContentLoaded', () => {
+            initPinScreen();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            renderTimeline();
+            renderHotels();
+            renderTransport();
+            renderBudget();
+            renderFood();
+            renderChecklist();
+            renderNotes();
+            loadWallet();
+            renderExtraDocs();
+            convertCurrency('ILS');
+        });
+    </script>
+</body>
+</html>
